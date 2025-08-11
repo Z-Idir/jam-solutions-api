@@ -1,0 +1,31 @@
+{
+    "name": "pc-personnel/server",
+    "autoload": {
+        "psr-4": {
+            "App\\": "",
+            "DB\\": "Src/db/",
+            "Controllers\\":"Src/Controllers/",
+            "DAO\\":"Src/dao/",
+            "Utils\\":"Src/Utils/",
+            "Schemas\\":"Src/Schemas/",
+            "Services\\":"Src/Services/",
+            "Middlewares\\":"Src/Middlewares/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Z-Idir",
+            "email": "idirzeggane@numilex.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.6",
+        "illuminate/database": "^11.41",
+        "phpmailer/phpmailer": "^6.10",
+        "respect/validation": "^2.4",
+        "firebase/php-jwt": "^6.11",
+        "altorouter/altorouter": "^2.0",
+        "illuminate/auth": "^11.45",
+        "zircote/swagger-php": "^5.1"
+    }
+}

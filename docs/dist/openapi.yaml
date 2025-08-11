@@ -1,0 +1,142 @@
+openapi: 3.0.0
+paths:
+  /guide-demands:
+    post:
+      summary: 'Request a guide'
+      description: 'Send a PDF guide to the user and save their request.'
+      operationId: df748f63ff1d69085cd7c20834f74bed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - email
+                - first_name
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                first_name:
+                  type: string
+                  example: doe
+              type: object
+      responses:
+        '200':
+          description: 'Guide sent successfully'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Le guide a été envoyé à votre adresse email' }
+                type: object
+        '400':
+          description: 'Validation error'
+        '500':
+          description: 'Server error'
+  /members:
+    post:
+      summary: 'Create a new member'
+      description: 'Creates a member. Requires authentication. Accepts a profile picture and basic info.'
+      operationId: d8d62ac14fdc121e326efdea702155e6
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              required:
+                - first_name
+                - last_name
+                - years_of_experience
+              properties:
+                first_name:
+                  type: string
+                  example: Idir
+                last_name:
+                  type: string
+                  example: Zeggane
+                years_of_experience:
+                  type: integer
+                  example: 4
+                linkedin_profile:
+                  type: string
+                  example: 'https://linkedin.com/in/idir'
+                profile_picture:
+                  description: 'Optional profile image upload'
+                  type: string
+                  format: binary
+                title:
+                  description: 'Job title or position of the member'
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: 'Member successfully created'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { $ref: '#/components/schemas/Member' }
+                type: object
+        '400':
+          description: 'Validation error'
+        '401':
+          description: Unauthorized
+        '500':
+          description: 'Internal server error'
+      security:
+        -
+          bearerAuth: []
+components:
+  schemas:
+    Member:
+      required:
+        - first_name
+        - last_name
+        - title
+        - years_of_experience
+        - creator_id
+      properties:
+        id:
+          type: integer
+          example: 1
+        first_name:
+          type: string
+          maxLength: 50
+          minLength: 2
+          example: Idir
+        last_name:
+          type: string
+          maxLength: 50
+          minLength: 2
+          example: Zeggane
+        title:
+          type: string
+          maxLength: 100
+          minLength: 2
+          example: 'Senior Developer'
+        years_of_experience:
+          type: integer
+          maximum: 100
+          minimum: 0
+          example: 5
+        creator_id:
+          type: integer
+          example: 2
+        profile_picture:
+          type: string
+          example: 'http://localhost/uploads/members/idir.jpg'
+          nullable: true
+        linkedin_profile:
+          type: string
+          format: uri
+          example: 'https://linkedin.com/in/idirzeggane'
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          example: '2025-07-16T10:15:30Z'
+      type: object
